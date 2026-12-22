@@ -1,0 +1,62 @@
+{
+  "planted": 14,
+  "caught": 14,
+  "results": [
+    {
+      "bug": "unsigned compare folded as signed",
+      "caught_by": "test programs"
+    },
+    {
+      "bug": "mul by 8 becomes shift by 4",
+      "caught_by": "test programs"
+    },
+    {
+      "bug": "negated < becomes >",
+      "caught_by": "test programs"
+    },
+    {
+      "bug": "loads shared across stores",
+      "caught_by": "test programs"
+    },
+    {
+      "bug": "traps hoisted out of loops",
+      "caught_by": "test programs"
+    },
+    {
+      "bug": "loads hoisted past writes",
+      "caught_by": "test programs"
+    },
+    {
+      "bug": "inlining assumes one return",
+      "caught_by": "test programs"
+    },
+    {
+      "bug": "phi copies one after another",
+      "caught_by": "test programs"
+    },
+    {
+      "bug": "locals shared while both live",
+      "caught_by": "test programs"
+    },
+    {
+      "bug": "calls reordered",
+      "caught_by": "test programs"
+    },
+    {
+      "bug": "char not sign-extended",
+      "caught_by": "test programs"
+    },
+    {
+      "bug": "int to long always unsigned",
+      "caught_by": "test programs"
+    },
+    {
+      "bug": "mixed signs compare as signed",
+      "caught_by": "test programs"
+    },
+    {
+      "bug": "switch jump table off by one",
+      "caught_by": "test programs"
+    }
+  ]
+}

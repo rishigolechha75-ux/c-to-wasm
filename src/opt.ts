@@ -334,6 +334,10 @@ const mayTrap = (i: Inst): boolean => i.op === 'bin' && /^(div|rem)_/.test(i.nam
 
 /** Move computations whose inputs do not change inside a loop to just before it. */
 export function licm(f: Func): void {
+  // Constants cost nothing wherever they are, so gather them in the entry block first.
+  const consts = f.blocks.flatMap(b => b.insts.filter(i => i.op === 'const'));
+  for (const b of f.blocks) b.insts = b.insts.filter(i => i.op !== 'const');
+  consts.forEach(c => placeConst(f, c));
   for (const head of findLoops(dominators(f)).map(l => l.head)) {
     const dom = dominators(f);
     const l = findLoops(dom).find(x => x.head === head)!;
