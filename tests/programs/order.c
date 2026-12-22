@@ -8,7 +8,14 @@ int average(const int *v, int n, int by) {
     return t;
 }
 long guarded(long x, long y, int n) { long t = 0; for (int i = 0; i < n; i++) t += y && i ? x % y : i; return t; }
+int only_default(int n) { /* found by a random program: the loop counter started from a leftover value */
+    int t = 0;
+    n = n * 3 + 1;
+    switch (n & 7) { default: for (int i = 0; i < 5; i++) t += i + 1; }
+    return t;
+}
 int main(void) {
+    printf("%d %d\n", only_default(rand() * 0 + 1), only_default(rand() * 0 + 2));
     printf("%d %d %d\n", same(3, 3), same(2, 3), same(3, 2));
     printf("%d %d %d\n", same_u(3, 3), same_u(2, 3), same_u(3, 2));
     printf("%d %d %d\n", same_f(3, 3), same_f(2, 3), same_f(0.0 / (3 - same(1, 1) * 0 - 3), 2));

@@ -16,7 +16,7 @@ export interface WasmFunc { name: string; params: Ty[]; ret: Ty | null; locals: 
 /** The entry block must have no predecessors, and an edge carrying phi copies must leave a block with one exit. */
 function splitEdges(f: Func): void {
   for (const b of [...f.blocks]) {
-    if (b.succs.length < 2) continue;
+    if (b.term.k === 'br') continue; // a switch can have one exit and still has no room for copies
     b.succs = b.succs.map(s => {
       if (!s.phis.length) return s;
       const mid = f.newBlock();

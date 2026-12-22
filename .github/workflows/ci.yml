@@ -1,0 +1,21 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.18"
+          cache: npm
+      - run: npm ci
+      - run: clang --version
+      - run: npm run check
+      - run: npm test
+      - name: Random programs against clang
+        run: node tests/fuzz.ts --from 1 --count 300
+      - run: npm run build:web

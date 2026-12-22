@@ -233,6 +233,7 @@ export function simplifyCfg(f: Func): void {
     for (const b of f.blocks) {
       const t = b.term;
       let to: Block | undefined;
+      if (t.k === 'switch' && !t.cases.length) { b.term = { k: 'br' }; changed = true; continue; }
       if (t.k === 'if' && t.c.op === 'const') to = b.succs[t.c.value ? 0 : 1];
       else if (t.k === 'switch' && t.v.op === 'const') { const n = t.cases.indexOf(Number(t.v.value)); to = b.succs[n < 0 ? b.succs.length - 1 : n]; }
       if (to) {
