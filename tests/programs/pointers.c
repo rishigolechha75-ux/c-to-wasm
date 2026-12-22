@@ -24,7 +24,10 @@ int sq(int x) { return x * x; }
 int cmp(const void *a, const void *b) { return *(const int *)a - *(const int *)b; }
 int next(void) { static int n = 10; return n++; }
 void swap(int *a, int *b) { int t = *a; *a = *b; *b = t; }
+int nwords = sizeof words / sizeof *words, odd = (sizeof(int) * 7 + 3) / 2 - 1;
+double ratio = 7 / 2 + 7 / 2.0;
 int main(void) {
+    printf("%d %d %g\n", nwords, odd, ratio);
     node *root = NULL; int keys[] = { 50, 20, 70, 20, 10, 60, 90, 55 };
     for (int i = 0; i < (int)(sizeof keys / sizeof keys[0]); i++) root = insert(root, keys[i]);
     walk(root, show); printf("%d\n", counter);

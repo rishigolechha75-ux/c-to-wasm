@@ -519,7 +519,7 @@ export function lower(prog: Program, isHost: (name: string) => boolean): Module 
     switch (e.k) {
       case 'num': return { v: e.value, t: e.type };
       case 'str': return { v: stringAt(e.bytes), t: T.ptrTo(T.CHAR) };
-      case 'sizeof': return null;
+      case 'sizeof': return { v: BigInt(sizeOf(e.type ?? typeOf(e.e!))), t: T.ULONG };
       case 'id': {
         const s = lookup(e.name) ?? fail(`'${e.name}' is not declared`, e);
         if (s.k === 'func') { need(s.name, s.t, e); return { v: tableIndex(s.name), t: T.ptrTo(s.t) }; }
@@ -542,7 +542,12 @@ export function lower(prog: Program, isHost: (name: string) => boolean): Module 
           return { v: Number(a.v) + (e.op === '+' ? 1 : -1) * Number(b.v) * sizeOf(a.t.to), t: a.t };
         }
         if (!T.isArith(a.t) || !T.isArith(b.t)) return null;
-        const t = commonType(a.t, b.t), x = Number(a.v), y = Number(b.v);
+        const t = commonType(a.t, b.t);
+        if (t.k === 'int') {
+          const v = evalConst({ ...e, a: { ...e.a, k: 'num', type: t, value: BigInt(a.v) }, b: { ...e.b, k: 'num', type: t, value: BigInt(b.v) } } as Expr);
+          return v === null ? null : { v, t };
+        }
+        const x = Number(a.v), y = Number(b.v);
         const r = e.op === '+' ? x + y : e.op === '-' ? x - y : e.op === '*' ? x * y : e.op === '/' ? x / y : null;
         return r === null ? null : { v: t.k === 'float' && t.size === 4 ? Math.fround(r) : r, t };
       }
@@ -721,6 +726,8 @@ export function lower(prog: Program, isHost: (name: string) => boolean): Module 
     if (old && !(old.k === 'func' && T.sameType(old.t, d.type))) fail(`'${d.name}' was declared differently before`, { line: 1, col: 1, ...d });
     globals.set(d.name, { k: 'func', name: d.name, t: d.type });
   }
+  f = new Func('globals', { params: [], ret: null }); // sizeof in an initialiser needs somewhere to work out types
+  cur = f.newBlock();
   for (const g of prog.globals) globalVar(g, globals);
   prog.funcs.forEach(func);
   mod.heapBase = T.alignUp(top, 16);

@@ -1,0 +1,61 @@
+:root {
+  --paper: #f4eee4; --panel: #fbf8f2; --ink: #26231f; --soft: #6f675c; --line: #d8cfc0;
+  --rust: #b24a22; --on-rust: #fff8f0; --add: #dfe8d3; --cut: #f3d9cd; --bad: #a3211b;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1d1b18; --panel: #262320; --ink: #ebe4d8; --soft: #a2988a; --line: #3f3a34;
+    --rust: #e07a4c; --on-rust: #1d1b18; --add: #33412c; --cut: #52302a; --bad: #ff9583;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; background: var(--paper); color: var(--ink); font: 14px/1.5 Charter, "Iowan Old Style", Georgia, serif; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 16px; border-bottom: 2px solid var(--ink); }
+h1 { margin: 0 8px 0 0; font-size: 20px; font-weight: 600; }
+label { color: var(--soft); }
+select, button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 2px; padding: 3px 8px; }
+button { cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+#run { background: var(--rust); border-color: var(--rust); color: var(--on-rust); padding-inline: 16px; }
+:focus-visible { outline: 2px solid var(--rust); outline-offset: 1px; }
+#status { color: var(--soft); }
+#status.bad { color: var(--bad); }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+pre, textarea { margin: 0; font: 13px/20px var(--mono); tab-size: 4; }
+.editor { display: flex; min-height: 0; border-right: 1px solid var(--line); background: var(--panel); }
+#gutter { padding: 12px 8px; width: 48px; text-align: right; color: var(--soft); overflow: hidden; user-select: none; }
+#gutter b { display: block; background: var(--bad); color: var(--panel); font-weight: 400; margin: 0 -8px; padding: 0 8px; }
+#source { flex: 1; min-width: 0; padding: 12px 8px; border: 0; resize: none; background: transparent; color: inherit; outline-offset: -2px; }
+.result { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.tabs { display: flex; border-bottom: 1px solid var(--line); padding: 0 12px; }
+.tabs button { background: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; padding: 8px 12px; color: var(--soft); }
+.tabs button[aria-selected=true] { color: var(--ink); border-color: var(--rust); }
+[role=tabpanel] { flex: 1; min-height: 0; overflow: auto; padding: 12px 16px; }
+[hidden] { display: none !important; }
+canvas { display: block; max-width: 100%; border: 1px solid var(--line); margin-bottom: 12px; }
+#text { white-space: pre-wrap; overflow-wrap: anywhere; }
+#passes { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+#about { margin-left: 12px; }
+.pick { padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.steps { flex: 1; min-height: 0; display: grid; grid-template-columns: 168px minmax(0, 1fr); }
+#steps { list-style: none; margin: 0; padding: 8px 0; overflow: auto; border-right: 1px solid var(--line); }
+#steps button { display: flex; justify-content: space-between; gap: 8px; width: 100%; background: none; border: 0; border-left: 3px solid transparent; border-radius: 0; padding: 3px 12px; text-align: left; }
+#steps button[aria-current=true] { border-color: var(--rust); background: var(--panel); }
+#steps .same { color: var(--soft); }
+#steps span:last-child { font: 12px/21px var(--mono); }
+#ir { overflow: auto; padding: 8px 0; }
+#ir div { padding: 0 16px; min-width: max-content; }
+#ir .add { background: var(--add); }
+#ir .cut { background: var(--cut); text-decoration: line-through; }
+@media (max-width: 760px) {
+  html, body { height: auto; }
+  main { grid-template-columns: minmax(0, 1fr); }
+  .editor { height: 55vh; border-right: 0; border-bottom: 1px solid var(--line); }
+  .result { min-height: 60vh; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  #steps { max-height: 180px; border-right: 0; border-bottom: 1px solid var(--line); }
+}

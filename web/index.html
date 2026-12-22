@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>c-to-wasm</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>c-to-wasm</h1>
+  <label>Program <select id="example"></select></label>
+  <label>Optimise <select id="level"><option value="0">-O0</option><option value="1">-O1</option><option value="2" selected>-O2</option></select></label>
+  <button id="run">Run</button>
+  <button id="stop" disabled>Stop</button>
+  <span id="status" role="status"></span>
+</header>
+<main>
+  <section class="editor" aria-label="Source">
+    <pre id="gutter" aria-hidden="true"></pre>
+    <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="C source"></textarea>
+  </section>
+  <section class="result">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-output" aria-controls="output" aria-selected="true">Output</button>
+      <button role="tab" id="tab-passes" aria-controls="passes" aria-selected="false">Passes</button>
+      <button role="tab" id="tab-wat" aria-controls="wat" aria-selected="false">WebAssembly</button>
+    </div>
+    <div id="output" role="tabpanel" aria-labelledby="tab-output"><canvas id="canvas" hidden></canvas><pre id="text"></pre></div>
+    <div id="passes" role="tabpanel" aria-labelledby="tab-passes" hidden>
+      <div class="pick"><label>Function <select id="func"></select></label> <span id="about"></span></div>
+      <div class="steps"><ol id="steps"></ol><pre id="ir"></pre></div>
+    </div>
+    <pre id="wat" role="tabpanel" aria-labelledby="tab-wat" hidden></pre>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
