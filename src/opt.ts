@@ -133,7 +133,7 @@ export function simplify(f: Func): void {
       const others = new Set(i.args.filter(a => a !== i));
       if (others.size === 1) return [...others][0];
       const [first, ...rest] = others;
-      return first && rest.length && isConst(first) && rest.every(r => r.op === 'const' && Object.is(r.value, first.value)) ? first : null;
+      return first && rest.length && isConst(first) && rest.every(r => r.op === 'const' && Object.is(r.value, first.value)) ? k(i, first.value) : null; // a fresh one: `first` may sit in one branch only
     }
     if (i.op === 'select') {
       const [c, a, b] = i.args;
@@ -241,7 +241,7 @@ export function simplifyCfg(f: Func): void {
         for (const s of drop) removeEdge(b, s);
         b.term = { k: 'br' }; b.succs = [to];
         changed = true;
-      } else if (t.k === 'if' && t.c.op === 'un' && t.c.name === 'eqz') {
+      } else if (t.k === 'if' && t.c.op === 'un' && t.c.name === 'eqz' && t.c.args[0].ty === 'i32') {
         t.c = t.c.args[0]; b.succs.reverse(); changed = true;
       } else if (t.k === 'if' && t.c.op === 'bin' && t.c.name === 'ne' && t.c.args[0].ty === 'i32' && isConst(t.c.args[1], 0)) {
         t.c = t.c.args[0]; changed = true;

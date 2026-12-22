@@ -216,5 +216,8 @@ export function verify(f: Func): void {
       if (i.op === 'bin' && i.args[0].ty !== i.args[1].ty) bad(`%${i.id} ${i.name} mixes ${i.args[0].ty} and ${i.args[1].ty}`);
     });
     for (const a of termArgs(b.term)) use(a, b, Infinity, `end of b${b.id}`);
+    const t = b.term;
+    if ((t.k === 'if' && t.c.ty !== 'i32') || (t.k === 'switch' && t.v.ty !== 'i32')) bad(`b${b.id} branches on a value that is not i32`);
+    if (t.k === 'ret' && (t.v?.ty ?? null) !== f.sig.ret) bad(`b${b.id} returns the wrong type`);
   }
 }
