@@ -45,9 +45,12 @@ int __memory_size(void);
 int __memory_grow(int pages);
 int __heap_base(void);
 
-/* A first-fit allocator. Free blocks form a list sorted by address, so neighbours can be merged. */
+/* Two allocators in one. Small blocks go back to a list for their exact size, which takes constant
+   time but never merges them. Large blocks use first fit on a list sorted by address, so that
+   neighbours can be merged. */
 struct __block { unsigned int size; struct __block *next; long pad; };
 static struct __block *__free_list;
+static struct __block *__small[33]; /* blocks of 16 * index bytes, header included */
 static unsigned int __heap_end;
 
 static int __more(unsigned int bytes) {
@@ -66,6 +69,7 @@ static int __more(unsigned int bytes) {
 void free(void *p) {
     if (!p) return;
     struct __block *b = (struct __block *)p - 1, *prev = 0, *at = __free_list;
+    if (b->size <= 512u) { b->next = __small[b->size / 16u]; __small[b->size / 16u] = b; return; }
     while (at && at < b) { prev = at; at = at->next; }
     b->next = at;
     if (prev) prev->next = b; else __free_list = b;
@@ -76,11 +80,13 @@ void free(void *p) {
 void *malloc(size_t n) {
     if (n > 0x40000000ul) return 0;
     unsigned int size = ((unsigned int)n + 31u) & ~15u; /* 16-byte header, 16-byte alignment */
-    struct __block *prev = 0, *b = __free_list;
+    struct __block *prev = 0, *b;
+    if (size <= 512u && (b = __small[size / 16u])) { __small[size / 16u] = b->next; return b + 1; }
+    b = __free_list;
     while (b && b->size < size) { prev = b; b = b->next; }
     if (b) {
         struct __block *rest = b->next;
-        if (b->size >= size + 32u) {
+        if (b->size >= size + 528u) { /* the remainder must still count as large */
             rest = (struct __block *)((char *)b + size);
             rest->size = b->size - size;
             rest->next = b->next;

@@ -1,0 +1,123 @@
+{
+  "machine": "Apple M5, darwin arm64, node v22.18.0",
+  "clang": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+  "method": "fastest call in 400 ms of repeats, V8 baseline compiler off",
+  "programs": {
+    "fannkuch": {
+      "O0_ms": 14.564,
+      "O1_ms": 8.112,
+      "O2_ms": 8.014,
+      "clang_O0_ms": 12.567,
+      "clang_O2_ms": 6.54,
+      "O0_bytes": 1353,
+      "O2_bytes": 863
+    },
+    "hashmap": {
+      "O0_ms": 4.503,
+      "O1_ms": 3.083,
+      "O2_ms": 2.707,
+      "clang_O0_ms": 3.474,
+      "clang_O2_ms": 2.432,
+      "O0_bytes": 2015,
+      "O2_bytes": 1272
+    },
+    "life": {
+      "O0_ms": 25.514,
+      "O1_ms": 12.679,
+      "O2_ms": 12.694,
+      "clang_O0_ms": 26.668,
+      "clang_O2_ms": 5.63,
+      "O0_bytes": 1061,
+      "O2_bytes": 748
+    },
+    "mandelbrot": {
+      "O0_ms": 15.704,
+      "O1_ms": 5.296,
+      "O2_ms": 5.301,
+      "clang_O0_ms": 15.609,
+      "clang_O2_ms": 5.36,
+      "O0_bytes": 669,
+      "O2_bytes": 502
+    },
+    "matmul": {
+      "O0_ms": 6.807,
+      "O1_ms": 1.62,
+      "O2_ms": 1.625,
+      "clang_O0_ms": 3.214,
+      "clang_O2_ms": 1.225,
+      "O0_bytes": 767,
+      "O2_bytes": 581
+    },
+    "nbody": {
+      "O0_ms": 8.276,
+      "O1_ms": 3.115,
+      "O2_ms": 3.116,
+      "clang_O0_ms": 7.986,
+      "clang_O2_ms": 2.69,
+      "O0_bytes": 2036,
+      "O2_bytes": 1390
+    },
+    "queens": {
+      "O0_ms": 7.498,
+      "O1_ms": 3.75,
+      "O2_ms": 3.796,
+      "clang_O0_ms": 5.936,
+      "clang_O2_ms": 3.097,
+      "O0_bytes": 576,
+      "O2_bytes": 379
+    },
+    "quicksort": {
+      "O0_ms": 16.595,
+      "O1_ms": 9.641,
+      "O2_ms": 9.61,
+      "clang_O0_ms": 13.071,
+      "clang_O2_ms": 8.026,
+      "O0_bytes": 1014,
+      "O2_bytes": 656
+    },
+    "sha256": {
+      "O0_ms": 7.236,
+      "O1_ms": 3.933,
+      "O2_ms": 2.741,
+      "clang_O0_ms": 6.435,
+      "clang_O2_ms": 2.218,
+      "O0_bytes": 2588,
+      "O2_bytes": 1675
+    },
+    "sieve": {
+      "O0_ms": 11.418,
+      "O1_ms": 2.899,
+      "O2_ms": 2.83,
+      "clang_O0_ms": 4.148,
+      "clang_O2_ms": 3.097,
+      "O0_bytes": 518,
+      "O2_bytes": 383
+    }
+  },
+  "geomean": {
+    "O2_speedup_over_O0": 2.433,
+    "O2_speedup_over_O1": 1.053,
+    "O2_time_vs_native_clang_O2": 1.227,
+    "O2_time_vs_native_clang_O0": 0.541,
+    "O2_size_vs_O0": 0.684
+  },
+  "slowdown_without_pass": {
+    "mem2reg": 2.176,
+    "simplify": 1.001,
+    "gvn": 1.035,
+    "licm": 0.999,
+    "select": 1,
+    "inline": 1.012,
+    "address": 1.001
+  },
+  "size_without_pass": {
+    "mem2reg": 1.391,
+    "simplify": 1.036,
+    "gvn": 1.05,
+    "licm": 0.999,
+    "select": 1.009,
+    "inline": 1.006,
+    "address": 1.007
+  },
+  "compile_sha256_median_ms": 2.17
+}
