@@ -11,7 +11,10 @@ type checking and for bundling the page.
 
 ## Try it
 
-You need Node 22.18 or newer, which runs the TypeScript files directly.
+The playground is online at **https://rishigolechha75-ux.github.io/c-to-wasm/**. Everything runs in your
+browser, and nothing you type is sent anywhere.
+
+To run it yourself you need Node 22.18 or newer, which runs the TypeScript files directly.
 
 ```bash
 npm ci
