@@ -1,6 +1,6 @@
 {
-  "programs": 5000,
-  "first_seed": 10001,
+  "programs": 10000,
+  "first_seed": 200001,
   "levels": [
     "O0",
     "O1",

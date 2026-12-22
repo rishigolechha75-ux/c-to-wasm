@@ -54,10 +54,13 @@ output.
 Eight C programs in `tests/programs` cover the language feature by feature. Each runs at all three
 levels, and again with each optimisation switched off in turn.
 
-Then there's a generator that writes random C programs. In the last run, 5,000 of them, each compiled
-at three levels, all matched. It earned its place early on. The first seven hand-written programs
-passed straight away, and the first batch of random ones broke `-O1` almost every time: a branch on a
-64-bit value was missing a conversion.
+Then there's a generator that writes random C programs. In the last run, 10,000 of them, each
+compiled at three levels, all matched. It has earned its place twice. The first seven hand-written
+programs passed straight away, and then the first batch of random ones broke `-O1` almost every time: a
+branch on a 64-bit value was missing a conversion. Much later, one program in 5,000 came out wrong
+because a loop straight after a `switch` with only a `default` started counting from a leftover value.
+That one is now in the test programs. So "all matched" means there's nothing left that this generator
+finds easily, not that there are no bugs.
 
 To find out whether the tests are any good, `tests/mutants.ts` breaks the compiler on purpose in 14
 ways, such as confusing `>=` with `>` or moving a division out of the `if` that guards it. The first
